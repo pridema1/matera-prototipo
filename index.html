@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matera by Just · Arquitetura que inspira</title>
+<meta name="description" content="Matera by Just — apartamentos de 105 m² com 3 quartos ao lado do Parque do Ingá, Zona 03, Maringá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --clay:#B26E3E; --clay-2:#C98656; --clay-d:#8A522B;
+  --sand:#EFE4D6; --sand-2:#E4D3BE; --bone:#F7F1E8;
+  --olive:#333F24; --olive-2:#3F4C2D; --sage:#A3AE92;
+  --ink:#141412; --ink-soft:#5C574E;
+  --display:"Italiana", "Didot", serif;
+  --body:"Jost", system-ui, sans-serif;
+  --italic:"Cormorant Garamond", serif;
+  --gutter:clamp(20px,5vw,80px);
+  --ease:cubic-bezier(.22,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bone);color:var(--ink);font-family:var(--body);font-weight:300;font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--clay);color:#fff}
+.wrap{padding-inline:var(--gutter);max-width:1520px;margin-inline:auto}
+section{position:relative}
+
+/* labels — black bars like the book */
+.tag{display:inline;background:var(--ink);color:#F3EADF;font-family:var(--body);font-weight:400;font-size:13px;letter-spacing:.22em;text-transform:uppercase;line-height:2.1;padding:.25em .6em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tag.lg{font-size:clamp(15px,1.4vw,20px);letter-spacing:.16em;line-height:1.9}
+.kicker{font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--clay)}
+.h-xl{font-family:var(--display);font-weight:400;font-size:clamp(54px,9vw,150px);line-height:.92;letter-spacing:.02em;text-transform:uppercase}
+.h-lg{font-family:var(--display);font-weight:400;font-size:clamp(40px,5.6vw,92px);line-height:1;letter-spacing:.02em;text-transform:uppercase}
+.h-md{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,52px);line-height:1.05;letter-spacing:.03em;text-transform:uppercase}
+.caps{text-transform:uppercase;letter-spacing:.12em;font-size:14px;line-height:1.9;font-weight:400}
+.muted{color:var(--ink-soft)}
+.ital{font-family:var(--italic);font-style:italic;text-transform:none;letter-spacing:0}
+.outline{color:transparent;-webkit-text-stroke:1px currentColor}
+.legal{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8c8478}
+
+.tex{background:var(--clay) url(assets/textura-rocha.jpg) center/cover}
+.topo{position:absolute;inset:0;pointer-events:none;opacity:.22}
+.topo path{fill:none;stroke:currentColor;stroke-width:1}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px var(--gutter);color:#fff;transition:background .5s,color .5s,padding .5s,transform .6s var(--ease)}
+.nav.is-solid{background:rgba(247,241,232,.9);color:var(--ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:14px}
+.nav.is-hidden{transform:translateY(-100%)}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.18em;line-height:1;display:flex;flex-direction:column}
+.logo small{font-family:var(--body);font-size:9px;letter-spacing:.6em;margin-top:4px;text-align:right;opacity:.8}
+.nav ul{display:flex;gap:36px;list-style:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:4px;border-radius:50%;background:currentColor;transform:translateX(-50%) scale(0);transition:transform .4s var(--ease)}
+.nav ul a:hover::after,.nav ul a.active::after{transform:translateX(-50%) scale(1)}
+.cta{display:inline-flex;align-items:center;gap:14px;padding:15px 28px;border:1px solid currentColor;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;position:relative;overflow:hidden;transition:color .5s var(--ease)}
+.cta::before{content:"";position:absolute;inset:0;background:var(--clay);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.cta:hover{color:#fff;border-color:var(--clay)}
+.cta:hover::before{transform:none}
+.cta.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1px;background:currentColor;transition:transform .4s var(--ease),opacity .3s}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:27px}
+.nav.open .burger i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.nav.open .burger i:nth-child(2){opacity:0}
+.nav.open .burger i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+.hero{height:280vh}
+.hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hero-bg{position:absolute;inset:-5%;background:url(assets/textura-rocha.jpg) center/cover;will-change:transform}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 30%,rgba(60,30,10,.45))}
+.hero .topo{color:#fff;opacity:.18}
+.arch{position:relative;z-index:2;width:min(28vw,340px);height:min(54vh,520px);border-radius:999px 999px 0 0;overflow:hidden;box-shadow:0 40px 80px rgba(60,25,5,.35);will-change:width,height,border-radius}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transform:scale(1.15)}
+.arch-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.55));opacity:0;pointer-events:none}
+.wordmark{position:absolute;z-index:4;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;pointer-events:none}
+.wordmark h1{font-family:var(--display);font-weight:400;font-size:clamp(70px,15vw,260px);letter-spacing:.14em;line-height:1;margin-right:-.14em;display:flex;justify-content:center}
+.wordmark h1 span{display:inline-block}
+.wordmark p{font-size:clamp(11px,1vw,14px);letter-spacing:1.1em;margin-top:6px;margin-right:-1.1em}
+.hero-claim{position:absolute;z-index:4;left:var(--gutter);bottom:clamp(30px,8vh,90px);color:#fff;max-width:520px;opacity:0}
+.hero-claim .h-md{margin-top:16px}
+.hero-side{position:absolute;z-index:4;right:var(--gutter);bottom:clamp(30px,8vh,90px);color:#fff;text-align:right;font-size:12px;letter-spacing:.28em;text-transform:uppercase;opacity:0}
+.scroll-cue{position:absolute;z-index:5;bottom:26px;left:50%;transform:translateX(-50%);color:#fff;font-size:10px;letter-spacing:.4em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:12px}
+.scroll-cue i{width:22px;height:36px;border:1px solid rgba(255,255,255,.7);border-radius:12px;position:relative}
+.scroll-cue i::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:7px;background:#fff;border-radius:2px;transform:translateX(-50%);animation:wheel 1.8s var(--ease) infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* ---------- INSPIRAÇÃO ---------- */
+.insp{background:var(--sand);padding-block:clamp(110px,14vw,220px);overflow:hidden}
+.insp-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,7vw,120px);align-items:center}
+.insp .rock{position:relative;aspect-ratio:16/10;overflow:hidden}
+.insp .rock img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.insp p+p{margin-top:18px}
+.claim{text-align:center;padding-bottom:clamp(80px,10vw,150px)}
+.claim .h-xl{max-width:14ch;margin:24px auto 0}
+.claim .h-xl em{font-family:var(--italic);font-style:italic;text-transform:none;color:var(--clay);letter-spacing:0;font-size:.95em}
+.claim .h-xl{line-height:1}
+.claim .line{display:block;overflow:hidden;padding:.06em 0 .1em;margin-bottom:-.12em}
+.claim .line>span{display:block}
+
+/* ---------- MATERIAIS ---------- */
+.mat{background:var(--olive);color:#EDE6D8;padding-block:clamp(100px,13vw,200px);overflow:hidden}
+.mat .topo{color:var(--sage);opacity:.25}
+.mat-grid{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:clamp(24px,4vw,70px);align-items:center;position:relative}
+.mat-list{list-style:none;font-size:clamp(15px,1.3vw,19px);letter-spacing:.3em;text-transform:uppercase}
+.mat-list li{padding:14px 0;border-bottom:1px solid rgba(237,230,216,.18);display:flex;gap:14px}
+.mat-list li::before{content:"_";color:var(--clay-2)}
+.mat-list.right{text-align:right}
+.mat-list.right li{justify-content:flex-end}
+.mat-center{text-align:center}
+.mat-center .h-lg{margin:22px 0}
+.mat-center .h-lg em{font-family:var(--italic);font-style:italic;text-transform:none;letter-spacing:0;color:var(--clay-2)}
+.mat-center img{margin:34px auto 0;width:100%;max-width:560px;aspect-ratio:16/10;object-fit:cover}
+.mat-text{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);margin-top:clamp(70px,9vw,130px);color:rgba(237,230,216,.8)}
+
+/* ---------- PARQUE ---------- */
+.park{height:220vh}
+.park-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.park-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.park-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,25,12,.75),rgba(20,25,12,.1) 60%)}
+.park-copy{position:absolute;z-index:2;left:var(--gutter);top:50%;transform:translateY(-50%);max-width:620px;color:#fff}
+.park-copy .tag{background:#fff;color:var(--ink)}
+.park-copy p{margin-top:28px;color:rgba(255,255,255,.85);max-width:46ch}
+.park-copy .h-xl{margin-top:14px}
+
+/* ---------- RUAS ---------- */
+.ruas{padding-block:clamp(100px,12vw,180px)}
+.ruas-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.ruas .h-lg{margin:20px 0 30px}
+.pts{list-style:none;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.pts li{padding:14px 0;border-bottom:1px solid var(--sand-2);font-size:14px;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:12px;align-items:center}
+.pts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--clay);flex:none}
+.map{position:relative;aspect-ratio:1/1;border-radius:999px 999px 0 0;overflow:hidden;background:var(--sand)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.35) saturate(.7) contrast(1.02)}
+.addr{margin-top:28px;display:flex;gap:16px;align-items:center}
+
+/* ---------- NUMEROS ---------- */
+.nums{background:var(--clay) url(assets/textura-rocha.jpg) center/cover;color:#fff;padding-block:clamp(90px,11vw,160px);overflow:hidden}
+.nums::before{content:"";position:absolute;inset:0;background:rgba(120,62,25,.55)}
+.nums .wrap{position:relative}
+.nums-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:50px;border-top:1px solid rgba(255,255,255,.35)}
+.num{padding:34px 24px 34px 0;border-right:1px solid rgba(255,255,255,.2)}
+.num:last-child{border-right:0}
+.num b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(48px,6vw,104px);line-height:1;letter-spacing:.01em;white-space:nowrap}
+.num b small{font-size:.32em;margin-left:6px;letter-spacing:.1em}
+.num > span{display:block;margin-top:12px;font-size:12px;letter-spacing:.26em;text-transform:uppercase}
+.nums .big105{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.nums .big105 .h-xl{font-size:clamp(90px,16vw,280px);line-height:.8}
+
+/* ---------- FACHADA ---------- */
+.fach{padding-block:clamp(100px,13vw,200px)}
+.fach-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,26px);align-items:start}
+.ph{position:relative;overflow:hidden;background:var(--sand)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .cap{position:absolute;left:0;bottom:0;padding:14px 18px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.f1{grid-column:1/6;aspect-ratio:3/4.2;border-radius:999px 999px 0 0}
+.f2{grid-column:7/13;margin-top:clamp(80px,12vw,200px)}
+.f2-img{aspect-ratio:4/3}
+.f3{grid-column:2/9;aspect-ratio:16/9;margin-top:clamp(40px,5vw,80px)}
+.f4{grid-column:9/13;aspect-ratio:3/4;margin-top:clamp(120px,14vw,240px)}
+.fach-copy{grid-column:7/12}
+.fach-copy .h-lg{margin-bottom:26px}
+
+/* ---------- PROJETISTAS ---------- */
+.proj{background:var(--olive);color:#EDE6D8;padding-block:clamp(100px,13vw,200px);overflow:hidden}
+.proj .h-xl{color:transparent;-webkit-text-stroke:1px rgba(237,230,216,.6);white-space:nowrap}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,50px);margin-top:clamp(50px,6vw,90px)}
+.pcard{border-top:1px solid rgba(237,230,216,.3);padding-top:28px}
+.pcard .tag{background:var(--clay);color:#fff}
+.pcard h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.6vw,40px);letter-spacing:.05em;text-transform:uppercase;line-height:1.05;margin:22px 0 4px}
+.pcard small{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage)}
+.pcard p{margin-top:20px;color:rgba(237,230,216,.78);font-size:16px}
+
+/* ---------- ARTE ---------- */
+.arte{padding-block:clamp(100px,13vw,200px)}
+.arte-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,6vw,100px);align-items:end}
+.arte .lobby{aspect-ratio:16/10}
+.arte blockquote{font-family:var(--italic);font-style:italic;font-size:clamp(24px,2.4vw,36px);line-height:1.3;color:var(--ink)}
+.arte blockquote::before{content:"“";display:block;font-family:var(--display);font-style:normal;font-size:120px;line-height:.6;color:var(--clay);margin-bottom:10px}
+.paolo{display:flex;align-items:center;gap:18px;margin-top:30px}
+.paolo img{width:84px;height:84px;object-fit:cover;border-radius:999px 999px 0 0}
+.paolo b{display:block;font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.06em;text-transform:uppercase}
+.paolo span{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* ---------- AREAS COMUNS (horizontal) ---------- */
+.areas-head{padding-top:clamp(100px,12vw,180px);display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.areas-head .h-xl .outline{-webkit-text-stroke:1px var(--ink)}
+.hs{position:relative;overflow:hidden;padding-block:clamp(40px,6vw,90px) clamp(90px,10vw,140px)}
+.htrack{display:flex;gap:clamp(18px,2.2vw,34px);padding-inline:var(--gutter);width:max-content;align-items:flex-end;will-change:transform}
+.hc{flex:0 0 auto;width:clamp(300px,52vw,860px);position:relative}
+.hc .ph{aspect-ratio:16/10}
+.hc:nth-child(3n+2) .ph{border-radius:999px 999px 0 0;aspect-ratio:4/4.4}
+.hc:nth-child(3n+2){width:clamp(260px,30vw,480px)}
+.hc .lbl{position:absolute;left:-1px;top:22px;z-index:2;max-width:80%}
+.hc h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.4vw,38px);letter-spacing:.06em;text-transform:uppercase;margin-top:18px;line-height:1}
+.hc p{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+@media (min-width:801px){.hs{height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:0}}
+.hbar{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(40px,5vw,70px);height:1px;background:var(--sand-2)}
+.hbar i{position:absolute;inset:0;background:var(--clay);transform:scaleX(0);transform-origin:left}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;padding-bottom:clamp(90px,11vw,160px)}
+.prog div{border-top:1px solid var(--ink);padding-top:18px}
+.prog h4{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:var(--clay);margin-bottom:12px}
+.prog p{font-size:15px}
+
+/* ---------- APARTAMENTOS ---------- */
+.apto{background:var(--sand);padding-block:clamp(100px,13vw,200px)}
+.living{position:relative;height:clamp(420px,80vh,860px);overflow:hidden;margin-bottom:clamp(60px,8vw,120px)}
+.living img{position:absolute;inset:-10% 0;height:120%;width:100%;object-fit:cover}
+.living .lbl{position:absolute;left:var(--gutter);bottom:50px;z-index:2}
+.apto-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:end;margin-bottom:40px}
+.feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.feats li{padding:20px 0;border-bottom:1px solid rgba(20,20,18,.15)}
+.feats b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1.05;letter-spacing:.03em}
+.feats span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab{padding:13px 22px;border:1px solid var(--ink);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:background .4s,color .4s}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.panel[hidden]{display:none}
+.panel{animation:pin .9s var(--ease)}
+@keyframes pin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.plan{background:#fff;padding:clamp(16px,3vw,40px)}
+.plan img{width:100%;height:auto}
+.plan-note{margin-top:14px}
+
+/* ---------- JUST ---------- */
+.just-sec{padding-block:clamp(100px,13vw,200px)}
+.just-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
+.just-grid .h-lg{margin:22px 0 30px}
+.svc{display:grid;gap:20px}
+.svc article{background:var(--sand);padding:clamp(26px,3vw,44px);position:relative;overflow:hidden;transition:transform .6s var(--ease)}
+.svc article:hover{transform:translateX(8px)}
+.svc .lg{font-family:var(--body);font-weight:600;font-size:clamp(32px,3vw,44px);letter-spacing:.02em;line-height:1;color:#0B1B36}
+.svc .lg span{color:var(--clay)}
+.svc .lg .fx{color:#5D88AA}
+.svc p{margin-top:14px;color:var(--ink-soft);font-size:16px}
+
+/* ---------- CONTATO ---------- */
+.contato{background:var(--ink);color:#EFE7DA;padding-block:clamp(100px,13vw,200px);overflow:hidden}
+.contato .topo{color:var(--clay);opacity:.25}
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);position:relative}
+.contato .h-xl{margin:22px 0 30px}
+.form{display:grid;gap:6px}
+.field{position:relative;border-bottom:1px solid rgba(239,231,218,.4);padding-top:26px}
+.field label{position:absolute;left:0;top:34px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:rgba(239,231,218,.6);transition:transform .4s var(--ease);transform-origin:left;pointer-events:none}
+.field input,.field textarea{width:100%;border:0;background:transparent;font:inherit;font-size:18px;color:#fff;padding:8px 0 12px;outline:none;resize:none}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{transform:translateY(-28px) scale(.82)}
+.field::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--clay-2);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.field:focus-within::after{transform:scaleX(1)}
+.form .cta{justify-self:start;margin-top:34px;color:#fff;z-index:0}
+.form-note{font-size:13px;color:rgba(239,231,218,.6);margin-top:8px}
+.clist{list-style:none;margin-top:40px}
+.clist li{padding:18px 0;border-top:1px solid rgba(239,231,218,.2)}
+.clist small{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--clay-2)}
+.clist a,.clist p{font-family:var(--display);font-size:clamp(22px,2vw,30px);letter-spacing:.04em}
+
+footer{background:#0d0d0c;color:rgba(239,231,218,.6);padding-block:60px 36px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+footer h4{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#fff;font-weight:500;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.f-legal{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;line-height:1.7;color:rgba(239,231,218,.4);letter-spacing:.04em}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials a{width:40px;height:40px;border:1px solid rgba(255,255,255,.2);border-radius:999px 999px 0 0;display:grid;place-items:center;transition:background .3s,color .3s}
+.socials a:hover{background:var(--clay);color:#fff;border-color:var(--clay)}
+.socials svg{width:16px;height:16px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1050px){
+  .nav ul,.nav .cta{display:none}
+  .burger{display:block}
+  .nav.open{background:var(--olive);color:#EDE6D8;height:100svh;flex-wrap:wrap;align-content:flex-start}
+  .nav.open ul{display:flex;flex-direction:column;width:100%;gap:10px;margin-top:50px;font-family:var(--display);font-size:40px;letter-spacing:.08em}
+  .nav.open .cta{display:inline-flex;margin-top:30px}
+  .insp-grid,.ruas-grid,.arte-grid,.apto-top,.just-grid,.contato-grid,.mat-text{grid-template-columns:1fr}
+  .mat-grid{grid-template-columns:1fr 1fr}
+  .mat-center{grid-column:1/-1;order:-1}
+  .nums-grid{grid-template-columns:1fr 1fr}
+  .num:nth-child(2){border-right:0}
+  .proj-grid{grid-template-columns:1fr}
+  .prog{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .f1,.f2,.f3,.f4,.fach-copy{grid-column:1/-1;margin-top:0}
+  .f1{max-width:520px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .arch{width:56vw;height:48vh}
+  .pts{grid-template-columns:1fr}
+  .mat-grid{grid-template-columns:1fr}
+  .mat-list.right{text-align:left}
+  .mat-list.right li{justify-content:flex-start}
+  .feats{grid-template-columns:1fr}
+  .prog,.f-grid{grid-template-columns:1fr}
+  .wordmark p{letter-spacing:.7em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero,.park{height:auto}
+  .park-stage{height:80vh}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <path d="M-50 120 C200 60 380 200 600 150 S1000 40 1250 120"/>
+      <path d="M-50 170 C210 110 390 250 600 200 S1000 90 1250 170"/>
+      <path d="M-50 220 C220 160 400 300 610 250 S1000 140 1250 220"/>
+      <path d="M-50 290 C240 240 420 370 620 320 S990 220 1250 300"/>
+      <path d="M-50 360 C260 320 440 440 640 390 S980 300 1250 380"/>
+      <path d="M-50 440 C280 400 460 520 660 470 S970 380 1250 460"/>
+      <path d="M-50 520 C300 480 480 600 680 550 S960 460 1250 540"/>
+      <path d="M-50 600 C320 560 500 680 700 630 S950 540 1250 620"/>
+      <path d="M-50 680 C340 640 520 760 720 710 S940 620 1250 700"/>
+      <path d="M520 380 c60 -40 140 -30 170 20 s-20 110 -100 100 s-120 -80 -70 -120z"/>
+      <path d="M545 395 c40 -25 95 -20 115 12 s-15 70 -65 65 s-80 -50 -50 -77z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a href="#topo" class="logo" aria-label="Matera by Just — início">MATERA<small>BY JUST</small></a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#conceito">Conceito</a></li>
+      <li><a href="#localizacao">Localização</a></li>
+      <li><a href="#areas">Áreas comuns</a></li>
+      <li><a href="#apartamentos">Apartamentos</a></li>
+    </ul>
+  </nav>
+  <a href="#contato" class="cta">Agende uma visita</a>
+  <button class="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero" aria-label="Matera by Just">
+  <div class="hero-stage">
+    <div class="hero-bg" id="heroBg"></div>
+    <svg class="topo"><use href="#topo"/></svg>
+    <div class="arch" id="arch"><img src="assets/torre.jpg" alt="Perspectiva ilustrada da torre do Matera" fetchpriority="high"></div>
+    <div class="arch-shade" id="archShade"></div>
+    <div class="wordmark" id="wordmark">
+      <h1 aria-label="Matera"><span>M</span><span>A</span><span>T</span><span>E</span><span>R</span><span>A</span></h1>
+      <p>BY JUST</p>
+    </div>
+    <div class="hero-claim" id="heroClaim">
+      <span class="tag lg">Rua Barroso, 445 · Zona 03</span>
+      <p class="h-md">Ao lado do Parque do Ingá</p>
+    </div>
+    <div class="hero-side" id="heroSide">105 m² · 3 quartos<br>1 suíte + demi-suíte</div>
+    <div class="scroll-cue" id="cue"><i></i>Explore</div>
+  </div>
+</section>
+
+<!-- CLAIM + INSPIRAÇÃO -->
+<section class="insp" id="conceito">
+  <div class="wrap">
+    <div class="claim">
+      <div class="kicker" data-reveal>Conceito</div>
+      <h2 class="h-xl" data-lines><span class="line"><span>Arquitetura</span></span><span class="line"><span>que <em>inspira,</em></span></span><span class="line"><span>para uma vida</span></span><span class="line"><span>que <em>respira.</em></span></span></h2>
+    </div>
+    <div class="insp-grid">
+      <figure class="rock" data-reveal="clip"><img src="assets/inspiracao-rocha.jpg" alt="Ilustração: rosto humano esculpido em rocha" loading="lazy" data-parallax="-6" style="height:112%"></figure>
+      <div>
+        <span class="tag lg" data-reveal>Matera é à frente do seu tempo.</span>
+        <p data-reveal style="margin-top:30px">A inspiração para o projeto remonta a Matera, uma das cidades habitadas mais antigas do mundo, na região de Basilicata, Itália. Um exemplo de criatividade arquitetônica que compreendeu o meio ambiente e como conviver com ele de maneira sustentável.</p>
+        <p data-reveal>Famosa por suas moradias esculpidas na rocha que, de maneira inteligente e em sintonia com a natureza, mantêm a sua temperatura interna naturalmente confortável o ano todo para seus moradores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIAIS -->
+<section class="mat" aria-label="Materiais e inspiração">
+  <svg class="topo"><use href="#topo"/></svg>
+  <div class="wrap">
+    <div class="mat-grid">
+      <ul class="mat-list" data-stagger>
+        <li>Rocha</li><li>Vegetação</li><li>Terra</li><li>Mármore</li><li>Madeira</li><li>Metais</li>
+      </ul>
+      <div class="mat-center">
+        <div class="kicker" data-reveal style="color:var(--clay-2)">Inspiração</div>
+        <h2 class="h-lg" data-reveal>O rústico<br>e o <em>moderno</em><br>em harmonia.</h2>
+        <img src="assets/moodboard.jpg" alt="Painel de materiais: rocha, madeira, mármore, metais, vegetação e vidro" loading="lazy" data-reveal="clip">
+      </div>
+      <ul class="mat-list right" data-stagger>
+        <li>Concreto</li><li>Acrílico</li><li>Vidro</li><li>Tecido</li><li>Tijolos</li><li>Bambu</li>
+      </ul>
+    </div>
+    <div class="mat-text">
+      <p data-reveal>Os elementos que levaram à concepção do Matera estão presentes em todo o projeto, onde tudo foi pensado para proporcionar conforto e privacidade em sintonia com a natureza e o urbano.</p>
+      <p data-reveal>Nos apartamentos, uma ampla área envidraçada e floreiras abrem caminho para a luz e a brisa ocuparem os ambientes e criarem a sensação de estar numa casa. Nas áreas comuns, o mosaico de pedras com a madeira aparente interage com o verde local para criar um agradável clima de vila.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARQUE -->
+<section class="park" id="localizacao" aria-label="Parque do Ingá">
+  <div class="park-stage">
+    <img src="assets/parque-inga.jpg" alt="Foto aérea do Parque do Ingá, em Maringá" id="parkImg" loading="lazy">
+    <div class="park-copy" id="parkCopy">
+      <span class="tag lg">Um parque para chamar de vizinho.</span>
+      <h2 class="h-xl">O verde<br>e o urbano</h2>
+      <p>O Matera está em uma das áreas mais valorizadas de Maringá, ao lado do grande pulmão da cidade, o Parque do Ingá. Um endereço que reúne tranquilidade para o dia a dia e facilidade de se deslocar para qualquer lugar da cidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RUAS / MAPA -->
+<section class="ruas">
+  <div class="wrap ruas-grid">
+    <div>
+      <div class="kicker" data-reveal>O seu mapa do bem-estar</div>
+      <h2 class="h-lg" data-reveal>Ruas calmas e arborizadas te esperam.</h2>
+      <p data-reveal class="muted">Com rápido acesso pela Avenida Laguna, o movimento das ruas da região é tranquilo, onde uma simples ida a um restaurante já é um agradável passeio. Uma atmosfera de bairro que oferece um refúgio de paz sem abrir mão das conveniências do dia a dia.</p>
+      <ul class="pts" data-stagger>
+        <li>Parque do Ingá</li><li>Hospital Santa Casa</li><li>Av. Laguna</li><li>Av. Brasil</li><li>Super Muffato</li><li>Maringá Park Shopping</li><li>Bares e restaurantes</li><li>Farmácias e academias</li>
+      </ul>
+      <div class="addr" data-reveal><span class="tag">Rua Barroso, 445</span><span class="caps">Zona 03 · Maringá/PR</span></div>
+    </div>
+    <div class="map" data-reveal="clip">
+      <iframe title="Mapa — Rua Barroso, 445, Maringá" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Rua%20Barroso%2C%20445%2C%20Zona%2003%2C%20Maring%C3%A1%20-%20PR&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- NUMEROS -->
+<section class="nums" aria-label="Ficha técnica">
+  <div class="wrap">
+    <div class="big105">
+      <div>
+        <span class="tag lg">Apartamentos de</span>
+        <div class="h-xl" style="margin-top:20px"><span data-count="105">105</span><span style="font-size:.3em;letter-spacing:.1em"> M²</span></div>
+      </div>
+      <p class="caps" style="max-width:34ch">3 quartos, sendo 1 suíte + demi-suíte · living e varanda integrados</p>
+    </div>
+    <div class="nums-grid">
+      <div class="num"><b data-count="60">60</b><span>Unidades</span></div>
+      <div class="num"><b data-count="15">15</b><span>Pavimentos-tipo</span></div>
+      <div class="num"><b data-count="4">4</b><span>Por andar</span></div>
+      <div class="num"><b><span data-count="1760">1.760</span><small>M²</small></b><span>De terreno</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACHADA -->
+<section class="fach" aria-label="Fachada e paisagismo">
+  <div class="wrap fach-grid">
+    <figure class="ph f1" data-reveal="clip"><img src="assets/fachada-placa.jpg" alt="Perspectiva ilustrada do acesso com o letreiro Matera" loading="lazy"><figcaption class="cap">Perspectiva ilustrada do acesso</figcaption></figure>
+    <div class="f2">
+      <div class="fach-copy" style="margin-bottom:40px">
+        <span class="tag lg" data-reveal>Sinta-se em casa.</span>
+        <h2 class="h-lg" data-reveal style="margin-top:22px">Seja bem-vindo ao Matera.</h2>
+        <p class="muted" data-reveal>Grandes varandas com floreiras integradas ao living levam ainda mais vida para dentro dos apartamentos e realçam a beleza do projeto. Paisagismo moderno que valoriza os diferentes elementos naturais na composição de um belo e charmoso cenário.</p>
+      </div>
+      <figure class="ph f2-img" data-reveal="clip"><img src="assets/fachada-por-do-sol.jpg" alt="Perspectiva ilustrada da fachada ao entardecer" loading="lazy" data-parallax="-8" style="height:115%"><figcaption class="cap">Perspectiva ilustrada da fachada</figcaption></figure>
+    </div>
+    <figure class="ph f3" data-reveal="clip"><img src="assets/jardim-fachada.jpg" alt="Perspectiva ilustrada do jardim e da fachada" loading="lazy" data-parallax="-8" style="height:115%"><figcaption class="cap">Paisagismo</figcaption></figure>
+  </div>
+</section>
+
+<!-- PROJETISTAS -->
+<section class="proj" aria-label="Projetistas">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--clay-2)" data-reveal>Quem assina</div>
+    <h2 class="h-xl" id="projTitle">Projetistas · Projetistas · Projetistas</h2>
+    <div class="proj-grid">
+      <article class="pcard" data-reveal>
+        <span class="tag">Arquitetura</span>
+        <h3>Fernando Rodrigues</h3><small>Luciana Just + FR Studio</small>
+        <p>“Para tirar partido de um projeto nesse formato, arrojado, nos envolvemos no sentido literal da palavra para criar os espaços com essa linha envolvente, ampla e sofisticada — desde os acabamentos até a neutralidade dos tons, que trazem aconchego e qualidade aos ambientes.”</p>
+      </article>
+      <article class="pcard" data-reveal>
+        <span class="tag">Paisagismo</span>
+        <h3>Bruno Nunes</h3><small>Design biofílico</small>
+        <p>“No paisagismo do Matera, priorizamos o design biofílico e a seleção de plantas tropicais de fácil manutenção, que conferem ao empreendimento uma identidade genuinamente brasileira, aliando sofisticação à essência da natureza.”</p>
+      </article>
+      <article class="pcard" data-reveal>
+        <span class="tag">Decoração</span>
+        <h3>Luciana Just</h3><small>Arquiteta e CEO da Just</small>
+        <p>“A sensação de bem-estar e de conforto de uma casa. Trazemos, nesse projeto, móveis contemporâneos e brasileiros atemporais para uma vida de benefícios.”</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ARTE -->
+<section class="arte" aria-label="Arte no lobby">
+  <div class="wrap">
+    <div class="kicker" data-reveal>Lobby</div>
+    <h2 class="h-lg" data-reveal style="margin:20px 0 50px;max-width:16ch">A arte se revela materializando sua essência.</h2>
+    <div class="arte-grid">
+      <figure class="ph lobby" data-reveal="clip"><img src="assets/lobby.jpg" alt="Perspectiva ilustrada do lobby com instalação artística" loading="lazy"><figcaption class="cap">Perspectiva ilustrada do lobby</figcaption></figure>
+      <div>
+        <blockquote data-reveal>É estimulante pensar a arte como um lugar, por onde atravessam as ideias, os desejos, as expectativas e as possibilidades. Juntar tudo isso numa obra que nos leve para Matera, na Itália, mesmo que subjetivamente, é um lindo exercício de humanidade.</blockquote>
+        <div class="paolo" data-reveal><div><b>Paolo Ridolfi</b><span>Artista plástico</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS COMUNS -->
+<section id="areas" aria-label="Áreas comuns">
+  <div class="wrap areas-head">
+    <div>
+      <div class="kicker" data-reveal>Áreas comuns</div>
+      <h2 class="h-xl" data-reveal style="margin-top:18px">Planejadas para <span class="outline">dias</span><br>inesquecíveis.</h2>
+    </div>
+    <p class="muted" data-reveal style="max-width:38ch">Um pavimento inteiro de lazer, além de serviços pensados para a rotina — do delivery ao carregamento de veículos elétricos.</p>
+  </div>
+  <div class="hs" id="hs">
+    <div class="htrack" id="htrack">
+      <article class="hc"><div class="lbl"><span class="tag">Lounge</span></div><figure class="ph"><img src="assets/lounge.jpg" alt="Perspectiva ilustrada do lounge" loading="lazy"></figure><h3>Lounge</h3><p>Madeira, pedra e verde</p></article>
+      <article class="hc"><div class="lbl"><span class="tag">Privacidade para momentos mais descontraídos</span></div><figure class="ph"><img src="assets/private-pool.jpg" alt="Perspectiva ilustrada da private pool" loading="lazy"></figure><h3>Private pool</h3><p>Gastronomia</p></article>
+      <article class="hc"><figure class="ph"><img src="assets/private-pool-ext.jpg" alt="Perspectiva ilustrada da private pool externa" loading="lazy"></figure><h3>Private pool externo</h3><p>Salão de festas integrado</p></article>
+      <article class="hc"><div class="lbl"><span class="tag">Não é miragem, piscina é Matera.</span></div><figure class="ph"><img src="assets/piscina.jpg" alt="Perspectiva ilustrada da piscina" loading="lazy"></figure><h3>Piscina</h3><p>Health &amp; wellness</p></article>
+      <article class="hc"><div class="lbl"><span class="tag">Cuide da matéria mais preciosa: seu corpo.</span></div><figure class="ph"><img src="assets/fitness.jpg" alt="Perspectiva ilustrada do fitness center" loading="lazy"></figure><h3>Fitness center</h3><p>Esporte</p></article>
+      <article class="hc"><figure class="ph"><img src="assets/miniquadra.jpg" alt="Perspectiva ilustrada da miniquadra" loading="lazy"></figure><h3>Miniquadra / padel</h3><p>Esporte</p></article>
+      <article class="hc"><div class="lbl"><span class="tag">Um espaço seguro e a céu aberto para os pets.</span></div><figure class="ph"><img src="assets/pet-place.jpg" alt="Perspectiva ilustrada do pet place" loading="lazy"></figure><h3>Pet place</h3><p>Funcional</p></article>
+      <article class="hc"><figure class="ph"><img src="assets/brinquedoteca.jpg" alt="Perspectiva ilustrada da brinquedoteca" loading="lazy"></figure><h3>Brinquedoteca</h3><p>Conforto e segurança</p></article>
+      <article class="hc"><div class="lbl"><span class="tag">Ar livre e liberdade para brincar.</span></div><figure class="ph"><img src="assets/playground.jpg" alt="Perspectiva ilustrada do playground" loading="lazy"></figure><h3>Playground</h3><p>Descoberto</p></article>
+    </div>
+    <div class="hbar" aria-hidden="true"><i id="hbar"></i></div>
+  </div>
+  <div class="wrap prog" data-stagger>
+    <div><h4>Serviços</h4><p>Hall de entrada, guarita, bicicletário, central de resíduos e carregamento de veículos</p></div>
+    <div><h4>Funcional</h4><p>Delivery e market place</p></div>
+    <div><h4>Esporte</h4><p>Miniquadra/padel, fitness center, brinquedoteca e playground descoberto</p></div>
+    <div><h4>Gastronomia</h4><p>Salão de festas e private pool</p></div>
+    <div><h4>Health &amp; wellness</h4><p>Piscina descoberta</p></div>
+  </div>
+</section>
+
+<!-- APARTAMENTOS -->
+<section class="apto" id="apartamentos" style="padding-top:0">
+  <div class="living">
+    <img src="assets/living.jpg" alt="Perspectiva ilustrada do living integrado à varanda" data-parallax="-12" loading="lazy">
+    <div class="lbl"><span class="tag lg">A sensação de casa,<br>com uma vitrine para o mundo.</span></div>
+  </div>
+  <div class="wrap">
+    <div class="apto-top">
+      <div>
+        <div class="kicker" data-reveal>Apartamentos</div>
+        <h2 class="h-xl" data-reveal style="margin-top:18px">Plantas</h2>
+      </div>
+      <ul class="feats" data-stagger>
+        <li><b>105 m²</b><span>Área privativa</span></li>
+        <li><b>3 quartos</b><span>1 suíte + demi-suíte</span></li>
+        <li><b>Living</b><span>Integrado à varanda</span></li>
+        <li><b>Floreiras</b><span>Integradas às varandas</span></li>
+      </ul>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Opções de planta" data-tabs>
+      <button class="tab" role="tab" aria-selected="true" aria-controls="pl-tipo" id="t-tipo">3 dorms. · Tipo</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="pl-sala" id="t-sala" tabindex="-1">Sala ampliada</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="pl-suite" id="t-suite" tabindex="-1">Suíte ampliada</button>
+    </div>
+    <div class="panel" role="tabpanel" id="pl-tipo" aria-labelledby="t-tipo"><div class="plan"><img src="assets/planta-tipo.jpg" alt="Planta-tipo de 3 dormitórios" loading="lazy"></div><p class="legal plan-note">Ilustração artística da planta-tipo, finais 2 e 4. Móveis, utensílios e objetos de decoração não fazem parte do memorial descritivo. Medidas de face a face.</p></div>
+    <div class="panel" role="tabpanel" id="pl-sala" aria-labelledby="t-sala" hidden><div class="plan"><img src="assets/planta-sala.jpg" alt="Planta opção sala ampliada" loading="lazy"></div><p class="legal plan-note">Ilustração artística da planta-opção sala ampliada, finais 2 e 4. Móveis, utensílios e objetos de decoração não fazem parte do memorial descritivo. Medidas de face a face.</p></div>
+    <div class="panel" role="tabpanel" id="pl-suite" aria-labelledby="t-suite" hidden><div class="plan"><img src="assets/planta-suite.jpg" alt="Planta opção suíte ampliada" loading="lazy"></div><p class="legal plan-note">Ilustração artística da planta-opção suíte ampliada, finais 2 e 4. Móveis, utensílios e objetos de decoração não fazem parte do memorial descritivo. Medidas de face a face.</p></div>
+  </div>
+</section>
+
+<!-- JUST -->
+<section class="just-sec" aria-label="Construtora Just">
+  <div class="wrap just-grid">
+    <div>
+      <div class="kicker" data-reveal>História</div>
+      <h2 class="h-lg" data-reveal>Transformamos ideias em estruturas sólidas há mais de 4 décadas.</h2>
+      <p class="muted" data-reveal>Fundada em 1981 pelo engenheiro Vacerlei Just, a construtora cresceu e hoje é liderada pela arquiteta e CEO Luciana Just. Durante essa trajetória, presenciou a rentabilidade e o crescimento do mercado da construção civil em Maringá — considerada uma das melhores cidades do Brasil para se morar.</p>
+    </div>
+    <div class="svc">
+      <span class="tag lg" data-reveal style="justify-self:start">Diferenciais visando a satisfação máxima</span>
+      <article data-reveal>
+        <div class="lg">JUST<span>+</span></div>
+        <p>Equipe de profissionais especializados para proporcionar agilidade e eficiência na personalização de cada apartamento, com uma identidade única já durante a obra.</p>
+      </article>
+      <article data-reveal>
+        <div class="lg">just<span class="fx">fix</span></div>
+        <p>Assistência residencial especializada: mesmo após a ocupação do imóvel, total assistência com manutenções e reparos a fim de assegurar a solidez e a eficiência do seu imóvel.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <svg class="topo"><use href="#topo"/></svg>
+  <div class="wrap contato-grid">
+    <div>
+      <div class="kicker" style="color:var(--clay-2)" data-reveal>Central de vendas</div>
+      <h2 class="h-xl" data-reveal>Venha conhecer.</h2>
+      <p data-reveal style="color:rgba(239,231,218,.7);max-width:44ch">Agende sua visita à central de vendas, ao lado do Parque do Ingá, e receba o book completo do Matera.</p>
+      <ul class="clist" data-stagger>
+        <li><small>Telefone e WhatsApp</small><p>Em breve</p></li>
+        <li><small>Endereço</small><p>Av. Laguna, 329 · Zona 03</p></li>
+      </ul>
+    </div>
+    <form class="form" id="leadForm" novalidate data-reveal>
+      <div class="field"><input id="f-nome" name="nome" placeholder=" " required autocomplete="name"><label for="f-nome">Nome completo</label></div>
+      <div class="field"><input id="f-tel" name="tel" placeholder=" " required inputmode="tel" autocomplete="tel"><label for="f-tel">WhatsApp</label></div>
+      <div class="field"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email"><label for="f-email">E-mail</label></div>
+      <div class="field"><textarea id="f-msg" name="msg" rows="3" placeholder=" ">Quero mais informações do Matera</textarea><label for="f-msg">Mensagem</label></div>
+      <button class="cta" type="submit">Quero ser atendido</button>
+      <p class="form-note" id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="logo" style="color:#fff;align-items:flex-start">MATERA<small style="text-align:left">BY JUST</small></div>
+        <div class="socials">
+          <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v7h4v-7h3l1-4h-4V8.8c0-.5.3-.8 1-.8z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Matera</h4><ul><li><a href="#conceito">Conceito</a></li><li><a href="#localizacao">Localização</a></li><li><a href="#areas">Áreas comuns</a></li><li><a href="#apartamentos">Apartamentos</a></li></ul></div>
+      <div><h4>Ficha</h4><ul><li>Incorporação: Matera Empreendimentos SPE Ltda.</li><li>Construção: Just Construções e Empreendimentos Ltda.</li><li>Arquitetura: Luciana Just + FR Studio</li></ul></div>
+      <div><h4>Central de vendas</h4><ul><li>Av. Laguna, 329 · Zona 03</li><li>Ao lado do Parque do Ingá</li><li><a href="#contato">Fale conosco</a></li></ul></div>
+    </div>
+    <p class="f-legal">Este empreendimento só será comercializado após o efetivo registro do memorial de incorporação no Oficial de Registro de Imóveis, nos termos da Lei nº 4.591/64. Todas as imagens, informações, perspectivas e fotos apresentadas são meramente ilustrativas e poderão sofrer alterações conforme exigências legais/aprovações de projetos. A vegetação está representada na fase adulta. © <span id="yr"></span> Construtora Just.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  /* Número de WhatsApp que recebe os leads (somente dígitos, com DDI+DDD). Vazio = desativado no protótipo. */
+  const LEAD_WHATSAPP = '';
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('[data-tabs]').forEach(list => {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const select = t => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      window.ScrollTrigger && ScrollTrigger.refresh();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n); } });
+    });
+  });
+
+  const nav = document.getElementById('nav'), burger = nav.querySelector('.burger');
+  burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
+
+  document.getElementById('leadForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, note = document.getElementById('formNote');
+    if (!f.nome.value.trim() || !f.tel.value.trim()) { note.textContent = 'Preencha nome e WhatsApp para continuar.'; return; }
+    const txt = `Olá! Sou ${f.nome.value.trim()} (${f.tel.value.trim()}${f.email.value ? ', ' + f.email.value.trim() : ''}).\n${f.msg.value.trim()}`;
+    if (!LEAD_WHATSAPP) { note.textContent = 'Protótipo: o canal de atendimento ainda não foi configurado.'; return; }
+    window.open(`https://wa.me/${LEAD_WHATSAPP}?text=` + encodeURIComponent(txt), '_blank', 'noopener');
+    note.textContent = 'Abrimos o WhatsApp com a sua mensagem. Obrigado!';
+  });
+
+  const fmt = v => Math.round(v).toLocaleString('pt-BR');
+
+  if (!window.gsap || reduce) {
+    document.querySelector('.hero').style.height = 'auto';
+    const a = document.getElementById('arch'); Object.assign(a.style, { width: '100vw', height: '100svh', borderRadius: 0 });
+    document.getElementById('archShade').style.opacity = 1;
+    document.getElementById('heroClaim').style.opacity = 1;
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  let lenis;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .085 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const el = document.querySelector(id); if (!el) return;
+    e.preventDefault(); if (nav.classList.contains('open')) burger.click();
+    lenis ? lenis.scrollTo(el, { offset: -40, duration: 1.6 }) : el.scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  let lastY = 0;
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
+    const y = s.scroll();
+    nav.classList.toggle('is-solid', y > innerHeight * 2.4);
+    nav.classList.toggle('is-hidden', y > lastY && y > innerHeight * 2.6 && !nav.classList.contains('open'));
+    lastY = y;
+  }});
+  ['conceito','localizacao','areas','apartamentos'].forEach(id => {
+    const link = nav.querySelector(`a[href="#${id}"]`);
+    ScrollTrigger.create({ trigger: '#' + id, start: 'top 50%', end: 'bottom 50%', onToggle: s => link.classList.toggle('active', s.isActive) });
+  });
+
+  /* HERO intro */
+  const arch = document.getElementById('arch');
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .from('#heroBg', { scale: 1.3, duration: 2.4 })
+    .from(arch, { clipPath: 'inset(100% 0 0 0)', duration: 1.8, ease: 'expo.inOut' }, .1)
+    .from('#wordmark h1 span', { yPercent: 60, opacity: 0, duration: 1.6, stagger: .08 }, .6)
+    .from('#wordmark p', { opacity: 0, letterSpacing: '2em', duration: 1.6 }, 1)
+    .from('#cue', { opacity: 0, duration: 1 }, 1.4);
+
+  /* HERO scroll: arch opens like a rock doorway */
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1 } })
+    .to('#cue', { opacity: 0, duration: .08 }, 0)
+    .to('#wordmark h1 span', { yPercent: (i) => (i % 2 ? -1 : 1) * 40, opacity: 0, stagger: .02, duration: .3 }, 0)
+    .to('#wordmark p', { opacity: 0, duration: .15 }, 0)
+    .to(arch, { width: '100vw', height: '100vh', borderRadius: '0px 0px 0px 0px', boxShadow: 'none', ease: 'power2.inOut', duration: .65 }, .05)
+    .to(arch.querySelector('img'), { scale: 1, ease: 'power2.inOut', duration: .8 }, .05)
+    .to('#heroBg', { scale: 1.2, duration: .7 }, 0)
+    .to('#archShade', { opacity: 1, duration: .3 }, .45)
+    .fromTo('#heroClaim', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .25 }, .65)
+    .fromTo('#heroSide', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .25 }, .7);
+
+  /* Line reveals */
+  gsap.utils.toArray('[data-lines]').forEach(h => {
+    gsap.from(h.querySelectorAll('.line > span'), { yPercent: 110, duration: 1.4, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 80%' } });
+  });
+
+  gsap.utils.toArray('[data-reveal]:not([data-reveal="clip"])').forEach(el => {
+    gsap.from(el, { y: 50, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+  gsap.utils.toArray('[data-reveal="clip"]').forEach(el => {
+    const arched = getComputedStyle(el).borderTopLeftRadius !== '0px';
+    gsap.fromTo(el, { clipPath: arched ? 'inset(100% 0% 0% 0%)' : 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 85%' } });
+    const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+    if (img && !img.dataset.parallax) gsap.from(img, { scale: 1.3, duration: 2.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+  gsap.utils.toArray('[data-stagger]').forEach(list => {
+    gsap.from(list.children, { y: 30, opacity: 0, duration: 1.1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: list, start: 'top 85%' } });
+  });
+  gsap.utils.toArray('[data-parallax]').forEach(img => {
+    gsap.fromTo(img, { yPercent: 0 }, { yPercent: +img.dataset.parallax, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  gsap.utils.toArray('.topo').forEach(t => gsap.to(t, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: t.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+  /* Park: zoom-out + copy slide */
+  gsap.timeline({ scrollTrigger: { trigger: '.park', start: 'top top', end: 'bottom bottom', scrub: 1 } })
+    .fromTo('#parkImg', { scale: 1.35 }, { scale: 1, ease: 'none', duration: 1 }, 0)
+    .fromTo('#parkCopy', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .35 }, .1)
+    .to('#parkCopy', { opacity: 0, y: -40, duration: .2 }, .85);
+
+  /* Counters */
+  gsap.utils.toArray('[data-count]').forEach(el => {
+    const end = +el.dataset.count, o = { v: 0 };
+    el.textContent = '0';
+    gsap.to(o, { v: end, duration: 2.4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => el.textContent = fmt(o.v) });
+  });
+  gsap.fromTo('.nums', { backgroundPosition: '50% 0%' }, { backgroundPosition: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.nums', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* Projetistas title drift */
+  gsap.fromTo('#projTitle', { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: { trigger: '.proj', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* Horizontal common areas */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 801px)', () => {
+    const track = document.getElementById('htrack');
+    const dist = () => track.scrollWidth - innerWidth;
+    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#hs', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: s => gsap.set('#hbar', { scaleX: s.progress }) } });
+  });
+  mm.add('(max-width: 800px)', () => {
+    const hs = document.getElementById('hs');
+    hs.style.overflowX = 'auto'; hs.style.scrollSnapType = 'x mandatory';
+    document.querySelectorAll('.hc').forEach(c => c.style.scrollSnapAlign = 'center');
+    const fn = () => gsap.set('#hbar', { scaleX: hs.scrollLeft / (hs.scrollWidth - hs.clientWidth) });
+    hs.addEventListener('scroll', fn, { passive: true });
+    return () => hs.removeEventListener('scroll', fn);
+  });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
