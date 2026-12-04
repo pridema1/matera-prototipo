@@ -1,0 +1,147 @@
+(() => {
+  /* Número de WhatsApp que recebe os leads (somente dígitos, com DDI+DDD). Vazio = desativado no protótipo. */
+  const LEAD_WHATSAPP = '';
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('[data-tabs]').forEach(list => {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const select = t => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      window.ScrollTrigger && ScrollTrigger.refresh();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n); } });
+    });
+  });
+
+  const nav = document.getElementById('nav'), burger = nav.querySelector('.burger');
+  burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
+
+  document.getElementById('leadForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, note = document.getElementById('formNote');
+    if (!f.nome.value.trim() || !f.tel.value.trim()) { note.textContent = 'Preencha nome e WhatsApp para continuar.'; return; }
+    const txt = `Olá! Sou ${f.nome.value.trim()} (${f.tel.value.trim()}${f.email.value ? ', ' + f.email.value.trim() : ''}).\n${f.msg.value.trim()}`;
+    if (!LEAD_WHATSAPP) { note.textContent = 'Protótipo: o canal de atendimento ainda não foi configurado.'; return; }
+    window.open(`https://wa.me/${LEAD_WHATSAPP}?text=` + encodeURIComponent(txt), '_blank', 'noopener');
+    note.textContent = 'Abrimos o WhatsApp com a sua mensagem. Obrigado!';
+  });
+
+  const fmt = v => Math.round(v).toLocaleString('pt-BR');
+
+  if (!window.gsap || reduce) {
+    document.querySelector('.hero').style.height = 'auto';
+    const a = document.getElementById('arch'); Object.assign(a.style, { width: '100vw', height: '100svh', borderRadius: 0 });
+    document.getElementById('archShade').style.opacity = 1;
+    document.getElementById('heroClaim').style.opacity = 1;
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  let lenis;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .085 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const el = document.querySelector(id); if (!el) return;
+    e.preventDefault(); if (nav.classList.contains('open')) burger.click();
+    lenis ? lenis.scrollTo(el, { offset: -40, duration: 1.6 }) : el.scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  let lastY = 0;
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
+    const y = s.scroll();
+    nav.classList.toggle('is-solid', y > innerHeight * 2.4);
+    nav.classList.toggle('is-hidden', y > lastY && y > innerHeight * 2.6 && !nav.classList.contains('open'));
+    lastY = y;
+  }});
+  ['conceito','localizacao','areas','apartamentos'].forEach(id => {
+    const link = nav.querySelector(`a[href="#${id}"]`);
+    ScrollTrigger.create({ trigger: '#' + id, start: 'top 50%', end: 'bottom 50%', onToggle: s => link.classList.toggle('active', s.isActive) });
+  });
+
+  /* HERO intro */
+  const arch = document.getElementById('arch');
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .from('#heroBg', { scale: 1.3, duration: 2.4 })
+    .from(arch, { clipPath: 'inset(100% 0 0 0)', duration: 1.8, ease: 'expo.inOut' }, .1)
+    .from('#wordmark h1 span', { yPercent: 60, opacity: 0, duration: 1.6, stagger: .08 }, .6)
+    .from('#wordmark p', { opacity: 0, letterSpacing: '2em', duration: 1.6 }, 1)
+    .from('#cue', { opacity: 0, duration: 1 }, 1.4);
+
+  /* HERO scroll: arch opens like a rock doorway */
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1 } })
+    .to('#cue', { opacity: 0, duration: .08 }, 0)
+    .to('#wordmark h1 span', { yPercent: (i) => (i % 2 ? -1 : 1) * 40, opacity: 0, stagger: .02, duration: .3 }, 0)
+    .to('#wordmark p', { opacity: 0, duration: .15 }, 0)
+    .to(arch, { width: '100vw', height: '100vh', borderRadius: '0px 0px 0px 0px', boxShadow: 'none', ease: 'power2.inOut', duration: .65 }, .05)
+    .to(arch.querySelector('img'), { scale: 1, ease: 'power2.inOut', duration: .8 }, .05)
+    .to('#heroBg', { scale: 1.2, duration: .7 }, 0)
+    .to('#archShade', { opacity: 1, duration: .3 }, .45)
+    .fromTo('#heroClaim', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .25 }, .65)
+    .fromTo('#heroSide', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .25 }, .7);
+
+  /* Line reveals */
+  gsap.utils.toArray('[data-lines]').forEach(h => {
+    gsap.from(h.querySelectorAll('.line > span'), { yPercent: 110, duration: 1.4, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 80%' } });
+  });
+
+  gsap.utils.toArray('[data-reveal]:not([data-reveal="clip"])').forEach(el => {
+    gsap.from(el, { y: 50, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+  gsap.utils.toArray('[data-reveal="clip"]').forEach(el => {
+    const arched = getComputedStyle(el).borderTopLeftRadius !== '0px';
+    gsap.fromTo(el, { clipPath: arched ? 'inset(100% 0% 0% 0%)' : 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 85%' } });
+    const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+    if (img && !img.dataset.parallax) gsap.from(img, { scale: 1.3, duration: 2.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+  gsap.utils.toArray('[data-stagger]').forEach(list => {
+    gsap.from(list.children, { y: 30, opacity: 0, duration: 1.1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: list, start: 'top 85%' } });
+  });
+  gsap.utils.toArray('[data-parallax]').forEach(img => {
+    gsap.fromTo(img, { yPercent: 0 }, { yPercent: +img.dataset.parallax, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  gsap.utils.toArray('.topo').forEach(t => gsap.to(t, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: t.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+  /* Park: zoom-out + copy slide */
+  gsap.timeline({ scrollTrigger: { trigger: '.park', start: 'top top', end: 'bottom bottom', scrub: 1 } })
+    .fromTo('#parkImg', { scale: 1.35 }, { scale: 1, ease: 'none', duration: 1 }, 0)
+    .fromTo('#parkCopy', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .35 }, .1)
+    .to('#parkCopy', { opacity: 0, y: -40, duration: .2 }, .85);
+
+  /* Counters */
+  gsap.utils.toArray('[data-count]').forEach(el => {
+    const end = +el.dataset.count, o = { v: 0 };
+    el.textContent = '0';
+    gsap.to(o, { v: end, duration: 2.4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => el.textContent = fmt(o.v) });
+  });
+  gsap.fromTo('.nums', { backgroundPosition: '50% 0%' }, { backgroundPosition: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.nums', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* Projetistas title drift */
+  gsap.fromTo('#projTitle', { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: { trigger: '.proj', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* Horizontal common areas */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 801px)', () => {
+    const track = document.getElementById('htrack');
+    const dist = () => track.scrollWidth - innerWidth;
+    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#hs', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: s => gsap.set('#hbar', { scaleX: s.progress }) } });
+  });
+  mm.add('(max-width: 800px)', () => {
+    const hs = document.getElementById('hs');
+    hs.style.overflowX = 'auto'; hs.style.scrollSnapType = 'x mandatory';
+    document.querySelectorAll('.hc').forEach(c => c.style.scrollSnapAlign = 'center');
+    const fn = () => gsap.set('#hbar', { scaleX: hs.scrollLeft / (hs.scrollWidth - hs.clientWidth) });
+    hs.addEventListener('scroll', fn, { passive: true });
+    return () => hs.removeEventListener('scroll', fn);
+  });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
