@@ -1,6 +1,6 @@
 (() => {
   /* Número de WhatsApp que recebe os leads (somente dígitos, com DDI+DDD). Vazio = desativado no protótipo. */
-  const LEAD_WHATSAPP = '5544991594021';
+  const LEAD_WHATSAPP = '554491594021';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
