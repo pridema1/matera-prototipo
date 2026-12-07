@@ -222,6 +222,8 @@ footer a:hover{color:#fff}
   .nums-grid{grid-template-columns:1fr 1fr}
   .num:nth-child(2){border-right:0}
   .f-grid{grid-template-columns:1fr 1fr}
+  .ruas-grid,.apto-top,.just-grid,.contato-grid{grid-template-columns:1fr}
+  .map{max-width:560px;width:100%}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -229,6 +231,19 @@ footer a:hover{color:#fff}
   .pts{grid-template-columns:1fr}
   .feats{grid-template-columns:1fr}
   .wordmark p{letter-spacing:.7em}
+  .f-grid{grid-template-columns:1fr}
+  .h-xl{font-size:clamp(38px,11vw,54px)}
+  .h-lg{font-size:clamp(32px,9vw,40px)}
+  .h-md{font-size:clamp(22px,6.4vw,30px)}
+  .hero-claim{right:var(--gutter);max-width:none}
+  .hero-side{display:none}
+  .park-copy{right:var(--gutter)}
+  .addr{flex-wrap:wrap}
+  .addr .tag{white-space:nowrap}
+  .living{height:70svh}
+  .living .lbl{right:var(--gutter)}
+  .svc .lg{font-size:30px}
+  .form .cta{justify-self:stretch;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
