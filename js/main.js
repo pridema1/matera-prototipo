@@ -125,7 +125,6 @@
   gsap.fromTo('.nums', { backgroundPosition: '50% 0%' }, { backgroundPosition: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.nums', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* Projetistas title drift */
-  gsap.fromTo('#projTitle', { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: { trigger: '.proj', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* Horizontal common areas */
   const mm = gsap.matchMedia();
