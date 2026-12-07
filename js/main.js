@@ -25,15 +25,23 @@
   if (LEAD_WHATSAPP) document.querySelectorAll('[data-wa]').forEach(a => {
     a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener';
   });
-  document.querySelectorAll('.js-lead').forEach(f => f.addEventListener('submit', e => {
+  /* Formulários de lead → e-mail de contato (via FormSubmit) */
+  const LEAD_EMAIL = 'contato@construtorajust.com.br';
+  document.querySelectorAll('.js-lead').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
-    const note = f.querySelector('.form-note');
+    const note = f.querySelector('.form-note'), btn = f.querySelector('[type=submit]');
     if (!f.nome.value.trim() || !f.tel.value.trim()) { note.textContent = 'Preencha nome e WhatsApp para continuar.'; return; }
-    const email = f.email && f.email.value.trim();
-    const txt = `Olá! Sou ${f.nome.value.trim()} (${f.tel.value.trim()}${email ? ', ' + email : ''}).\nQuero receber o book e a tabela do Matera.`;
-    if (!LEAD_WHATSAPP) { note.textContent = 'Protótipo: o canal de atendimento ainda não foi configurado.'; return; }
-    window.open(wa(txt), '_blank', 'noopener');
-    note.textContent = 'Abrimos o WhatsApp com a sua mensagem. Obrigado!';
+    const data = { _subject: 'Novo lead — Matera', _template: 'table', _captcha: 'false', Empreendimento: 'Matera', Nome: f.nome.value.trim(), WhatsApp: f.tel.value.trim() };
+    if (f.email && f.email.value.trim()) data['E-mail'] = f.email.value.trim();
+    if (f.int) data.Interesse = f.int.value;
+    btn.disabled = true; note.textContent = 'Enviando…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + LEAD_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw 0;
+      f.reset(); note.textContent = 'Recebemos seu contato! Um consultor fala com você em breve.';
+    } catch {
+      note.textContent = 'Não foi possível enviar agora. Fale com a gente pelo WhatsApp.';
+    } finally { btn.disabled = false; }
   }));
 
   const fmt = v => Math.round(v).toLocaleString('pt-BR');
