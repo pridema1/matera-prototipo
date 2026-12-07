@@ -1,6 +1,6 @@
 (() => {
   /* Número de WhatsApp que recebe os leads (somente dígitos, com DDI+DDD). Vazio = desativado no protótipo. */
-  const LEAD_WHATSAPP = '';
+  const LEAD_WHATSAPP = '5544991594021';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -20,15 +20,21 @@
   const nav = document.getElementById('nav'), burger = nav.querySelector('.burger');
   burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
 
-  document.getElementById('leadForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target, note = document.getElementById('formNote');
-    if (!f.nome.value.trim() || !f.tel.value.trim()) { note.textContent = 'Preencha nome e WhatsApp para continuar.'; return; }
-    const txt = `Olá! Sou ${f.nome.value.trim()} (${f.tel.value.trim()}${f.email.value ? ', ' + f.email.value.trim() : ''}).\n${f.msg.value.trim()}`;
-    if (!LEAD_WHATSAPP) { note.textContent = 'Protótipo: o canal de atendimento ainda não foi configurado.'; return; }
-    window.open(`https://wa.me/${LEAD_WHATSAPP}?text=` + encodeURIComponent(txt), '_blank', 'noopener');
-    note.textContent = 'Abrimos o WhatsApp com a sua mensagem. Obrigado!';
+  /* WhatsApp: links diretos e formulários de lead */
+  const wa = txt => `https://wa.me/${LEAD_WHATSAPP}?text=` + encodeURIComponent(txt);
+  if (LEAD_WHATSAPP) document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener';
   });
+  document.querySelectorAll('.js-lead').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    const note = f.querySelector('.form-note');
+    if (!f.nome.value.trim() || !f.tel.value.trim()) { note.textContent = 'Preencha nome e WhatsApp para continuar.'; return; }
+    const email = f.email && f.email.value.trim();
+    const txt = `Olá! Sou ${f.nome.value.trim()} (${f.tel.value.trim()}${email ? ', ' + email : ''}).\nQuero receber o book e a tabela do Matera.`;
+    if (!LEAD_WHATSAPP) { note.textContent = 'Protótipo: o canal de atendimento ainda não foi configurado.'; return; }
+    window.open(wa(txt), '_blank', 'noopener');
+    note.textContent = 'Abrimos o WhatsApp com a sua mensagem. Obrigado!';
+  }));
 
   const fmt = v => Math.round(v).toLocaleString('pt-BR');
 

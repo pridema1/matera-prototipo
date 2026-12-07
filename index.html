@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 
@@ -44,7 +44,7 @@
       <li><a href="#apartamentos">Apartamentos</a></li>
     </ul>
   </nav>
-  <a href="#contato" class="cta">Agende uma visita</a>
+  <a href="#contato" class="cta fill">Mais detalhes</a>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
 
@@ -62,9 +62,11 @@
       <p>BY JUST</p>
     </div>
     <div class="hero-claim" id="heroClaim">
+      <span class="seal">Apenas 60 unidades</span>
       <span class="tag lg">Rua Barroso, 445 · Zona 03</span>
       <p class="h-md">Ao lado do Parque do Ingá</p>
-      <a href="#contato" class="cta hero-cta">Receber book e tabela</a>
+      <p class="hero-facts">105 m² · 3 quartos · 1 suíte + demi-suíte</p>
+      <a href="#contato" class="cta fill hero-cta">Mais detalhes e condições</a>
     </div>
     <div class="hero-side" id="heroSide">105 m² · 3 quartos<br>1 suíte + demi-suíte</div>
     <div class="scroll-cue" id="cue"><i></i>Explore</div>
@@ -85,6 +87,19 @@
       <li><b>Varandas</b><span>Com floreiras, integradas ao living</span></li>
       <li><b>Lazer completo</b><span>Piscina, private pool, fitness e padel</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- LEAD RAPIDO -->
+<section class="quick-lead" aria-label="Receber book e tabela">
+  <div class="wrap">
+    <form class="quick-form js-lead" novalidate>
+      <p class="q-title"><b>Receba o book e a tabela do Matera</b><span>Um consultor responde pelo WhatsApp.</span></p>
+      <input name="nome" placeholder="Seu nome" required autocomplete="name" aria-label="Seu nome">
+      <input name="tel" placeholder="Seu WhatsApp" required inputmode="tel" autocomplete="tel" aria-label="Seu WhatsApp">
+      <button class="cta fill" type="submit">Quero o book</button>
+      <p class="form-note" role="status"></p>
+    </form>
   </div>
 </section>
 
@@ -225,17 +240,16 @@
       <h2 class="h-xl" data-reveal>Receba o book do Matera.</h2>
       <p data-reveal style="color:rgba(239,231,218,.7);max-width:44ch">Deixe seu contato e um consultor envia o book completo, plantas, valores e condições de pagamento.</p>
       <ul class="clist" data-stagger>
-        <li><small>Telefone e WhatsApp</small><p>Em breve</p></li>
+        <li><small>Telefone e WhatsApp</small><a href="#contato" data-wa="Olá! Quero informações do Matera.">(44) 99159-4021</a></li>
         <li><small>Endereço</small><p>Av. Laguna, 329 · Zona 03</p></li>
       </ul>
     </div>
-    <form class="form" id="leadForm" novalidate data-reveal>
+    <form class="form js-lead" id="leadForm" novalidate data-reveal>
       <div class="field"><input id="f-nome" name="nome" placeholder=" " required autocomplete="name"><label for="f-nome">Nome completo</label></div>
       <div class="field"><input id="f-tel" name="tel" placeholder=" " required inputmode="tel" autocomplete="tel"><label for="f-tel">WhatsApp</label></div>
-      <div class="field"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email"><label for="f-email">E-mail</label></div>
-      <div class="field"><textarea id="f-msg" name="msg" rows="3" placeholder=" ">Quero receber o book e a tabela do Matera</textarea><label for="f-msg">Mensagem</label></div>
-      <button class="cta" type="submit">Quero receber o book</button>
-      <p class="form-note" id="formNote" role="status"></p>
+      <div class="field"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email"><label for="f-email">E-mail (opcional)</label></div>
+      <button class="cta fill" type="submit">Quero receber o book</button>
+      <p class="form-note" role="status"></p>
     </form>
   </div>
 </section>
@@ -259,9 +273,12 @@
   </div>
 </footer>
 
+<a class="wa-float" href="#contato" data-wa="Olá! Quero informações do Matera." aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg></a>
+<div class="m-bar"><a href="#contato" data-wa="Olá! Quero informações do Matera." class="m-wa">WhatsApp</a><a href="#contato">Mais detalhes</a></div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
