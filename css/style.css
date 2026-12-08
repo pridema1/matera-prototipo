@@ -331,3 +331,11 @@ footer a:hover{color:#fff}
 .contato .form .cta{margin-top:24px}
 .just-grid.one{grid-template-columns:1fr;max-width:900px}
 @media (max-width:1050px){.num:nth-child(odd){padding-left:0}}
+
+/* Tour 360° */
+.tour360{position:relative;display:block;margin-top:50px;aspect-ratio:21/9;overflow:hidden;border-radius:999px 999px 0 0;color:#fff;isolation:isolate}
+.tour360 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--ease)}
+.tour360::after{content:"";position:absolute;inset:0;background:rgba(20,20,18,.35);z-index:-1}
+.tour360:hover img{transform:scale(1.04)}
+.tour360 .t-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+@media (max-width:640px){.tour360{aspect-ratio:4/5}}
