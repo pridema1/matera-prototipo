@@ -3,9 +3,9 @@
   --sand:#EFE4D6; --sand-2:#E4D3BE; --bone:#F7F1E8;
   --olive:#333F24; --olive-2:#3F4C2D; --sage:#A3AE92;
   --ink:#141412; --ink-soft:#5C574E;
-  --display:"Inter", "Helvetica Neue", Arial, sans-serif;
+  --display:"Italiana", "Didot", serif;
   --body:"Jost", system-ui, sans-serif;
-  --italic:"Inter", "Helvetica Neue", Arial, sans-serif;
+  --italic:"Cormorant Garamond", serif;
   --gutter:clamp(20px,5vw,80px);
   --ease:cubic-bezier(.22,.7,.1,1);
 }
@@ -320,10 +320,8 @@ footer a:hover{color:#fff}
 @media (max-width:1050px){.quick-form{grid-template-columns:1fr}}
 @media (max-width:640px){.cookie-bar{flex-direction:column;align-items:stretch;bottom:70px}.cookie-bar div{justify-content:flex-end}}
 
-/* Legibilidade (tipografia como no book), números afastados da linha, formulário menor */
-.h-xl,.h-lg,.h-md,.wordmark h1,.logo,.num b,.hc h3,.feats b,.why b,.clist a,.clist p,.quick-form .q-title b{font-weight:300}
-.h-xl{letter-spacing:.01em}
-.claim .h-xl em{font-style:normal;font-weight:300;letter-spacing:.01em;text-transform:uppercase;font-size:1em}
+/* Destaques em Inter, números afastados da linha, formulário menor */
+.why b{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:300}
 .num + .num{padding-left:28px}
 .contato{padding-block:clamp(70px,8vw,120px)}
 .contato .h-xl{font-size:clamp(36px,4.4vw,64px);margin:18px 0 20px}
