@@ -1,6 +1,21 @@
 (() => {
   /* Número de WhatsApp que recebe os leads (somente dígitos, com DDI+DDD). Vazio = desativado no protótipo. */
-  const LEAD_WHATSAPP = '554491594021';
+  const LEAD_WHATSAPP = '5544991594021';
+
+  /* Cookies (LGPD): mapa do Google só carrega após aceite */
+  const bar = document.getElementById('cookieBar');
+  const applyConsent = ok => document.querySelectorAll('[data-consent-src]').forEach(f => {
+    if (ok && !f.src) f.src = f.dataset.consentSrc;
+    f.closest('.map') && f.closest('.map').classList.toggle('no-consent', !ok);
+  });
+  const choice = localStorage.getItem('cookies');
+  applyConsent(choice === 'aceitar');
+  if (!choice) bar.hidden = false;
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('[data-cookie]'); if (!b) return;
+    localStorage.setItem('cookies', b.dataset.cookie); bar.hidden = true; applyConsent(b.dataset.cookie === 'aceitar');
+  });
+  document.querySelectorAll('[data-open-cookies]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); bar.hidden = false; }));
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -30,9 +45,9 @@
   document.querySelectorAll('.js-lead').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
     const note = f.querySelector('.form-note'), btn = f.querySelector('[type=submit]');
-    if (!f.nome.value.trim() || !f.tel.value.trim()) { note.textContent = 'Preencha nome e WhatsApp para continuar.'; return; }
+    if (!f.nome.value.trim() || !f.tel.value.trim() || !f.email.checkValidity() || !f.email.value.trim()) { note.textContent = 'Preencha nome, WhatsApp e um e-mail válido para continuar.'; return; }
     const data = { _subject: 'Novo lead — Matera', _template: 'table', _captcha: 'false', Empreendimento: 'Matera', Nome: f.nome.value.trim(), WhatsApp: f.tel.value.trim() };
-    if (f.email && f.email.value.trim()) data['E-mail'] = f.email.value.trim();
+    data['E-mail'] = f.email.value.trim();
     if (f.int) data.Interesse = f.int.value;
     btn.disabled = true; note.textContent = 'Enviando…';
     try {
