@@ -339,3 +339,30 @@ footer a:hover{color:#fff}
 .tour360:hover img{transform:scale(1.04)}
 .tour360 .t-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
 @media (max-width:640px){.tour360{aspect-ratio:4/5}}
+
+/* Evolução da obra */
+.obra{padding-block:clamp(70px,9vw,130px)}
+.obra-card{display:grid;grid-template-columns:minmax(220px,.8fr) 2fr;gap:clamp(28px,4vw,60px);background:#fff;padding:clamp(24px,3.5vw,48px);box-shadow:0 20px 60px rgba(0,0,0,.06)}
+.obra-side{display:flex;flex-direction:column;gap:18px}
+.obra-title{font-size:clamp(34px,3.4vw,52px);line-height:1}
+.obra-date{font-size:16px}
+.obra-btn,.obra-tour{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;font-weight:600;font-size:15px;color:#fff;background:var(--obra-accent)}
+.obra-btn{margin-top:auto}
+.obra-tour{background:#333;justify-self:start}
+.obra-main{display:grid;gap:18px;align-content:start}
+.obra-main h3{font-size:clamp(22px,2vw,30px);padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.1);margin-top:10px}
+.obra-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 30px}
+.obra-steps li,.obra-total{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:baseline;font-weight:500}
+.o-pct{font-variant-numeric:tabular-nums;opacity:.8}
+.o-bar{grid-column:1/-1;height:7px;border-radius:99px;background:rgba(0,0,0,.09);overflow:hidden}
+.o-bar i{display:block;height:100%;width:calc(var(--v)*100%);background:var(--obra-accent);opacity:.65;border-radius:inherit}
+.obra-total .o-bar i{opacity:1}
+.obra-fotos{display:flex;gap:12px;flex-wrap:wrap}
+.obra-fotos img{width:128px;height:100px;object-fit:cover;transition:transform .4s}
+.obra-fotos a:hover img{transform:scale(1.04)}
+@media (max-width:900px){.obra-card{grid-template-columns:1fr}.obra-steps{grid-template-columns:1fr 1fr}.obra-btn{margin-top:0}}
+@media (max-width:520px){.obra-steps{grid-template-columns:1fr}.obra-fotos img{width:calc(50vw - 40px)}}
+.obra{--obra-accent:var(--clay);background:var(--sand)}
+.obra-title{font-family:var(--display);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.obra-main h3{font-family:var(--display);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.obra-btn,.obra-tour{letter-spacing:.2em;text-transform:uppercase;font-size:12px}
