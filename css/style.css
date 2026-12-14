@@ -376,3 +376,5 @@ footer a:hover{color:#fff}
 .wordmark h1{font-size:clamp(56px,10.5vw,190px);justify-content:flex-start;letter-spacing:.08em;margin-right:0}
 .wordmark p{text-align:right;letter-spacing:.8em;margin-right:0}
 @media (max-width:800px){.wordmark{left:6vw}.wordmark h1{font-size:15vw}}
+/* Ícones das redes sem borda */
+.socials a{border:0}
