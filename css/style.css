@@ -370,7 +370,7 @@ footer a:hover{color:#fff}
 .hero-bg::after{background:radial-gradient(ellipse at 30% 50%,rgba(0,0,0,0) 40%,rgba(60,30,10,.3))}
 .hero-lines{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hero-lines path{fill:none;stroke:#F3D9BF;stroke-width:1;opacity:.45;vector-effect:non-scaling-stroke}
-.arch{position:absolute;inset:0;width:auto;height:auto;box-shadow:none;clip-path:polygon(52% 0,100% 0,100% 100%,60% 100%,60% 58%,74% 58%,74% 34%,52% 34%);will-change:clip-path}
+.arch{position:absolute;inset:0;width:auto;height:auto;box-shadow:none;clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,52% 56%,65% 56%,65% 38%,52% 38%);will-change:clip-path}
 .arch img{left:46%;width:54%;object-position:center 30%}
 .wordmark{left:7vw;right:auto;top:46%;text-align:left}
 .wordmark h1{font-size:clamp(56px,10.5vw,190px);justify-content:flex-start;letter-spacing:.08em;margin-right:0}
@@ -378,3 +378,4 @@ footer a:hover{color:#fff}
 @media (max-width:800px){.wordmark{left:6vw}.wordmark h1{font-size:15vw}}
 /* Ícones das redes sem borda */
 .socials a{border:0}
+.hero .scroll-cue{left:26%}

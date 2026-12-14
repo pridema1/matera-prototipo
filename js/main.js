@@ -110,7 +110,7 @@
     .to('#cue', { opacity: 0, duration: .08 }, 0)
     .to('#wordmark h1 span', { yPercent: (i) => (i % 2 ? -1 : 1) * 40, opacity: 0, stagger: .02, duration: .3 }, 0)
     .to('#wordmark p', { opacity: 0, duration: .15 }, 0)
-    .to(arch, { clipPath: 'polygon(0% 0%,100% 0%,100% 100%,0% 100%,0% 58%,0% 58%,0% 34%,0% 34%)', ease: 'power2.inOut', duration: .65 }, .05)
+    .to(arch, { clipPath: 'polygon(0% 0%,100% 0%,100% 100%,0% 100%,0% 56%,0% 56%,0% 38%,0% 38%)', ease: 'power2.inOut', duration: .65 }, .05)
     .to(arch.querySelector('img'), { scale: 1, left: '0%', width: '100%', ease: 'power2.inOut', duration: .8 }, .05)
     .to('#heroBg', { scale: 1.2, duration: .7 }, 0)
     .to('#archShade', { opacity: 1, duration: .3 }, .45)
