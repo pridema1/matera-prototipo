@@ -173,3 +173,34 @@
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
+
+/* Evolução da obra: parte da medição de 11/12/2026 (Sienge, medição 62) e avança
+   em linha reta até 100% no término previsto de cada item do cronograma.
+   Nova medição: troque MEDICAO e os percentuais medidos abaixo. Item: [valor planejado, % medido, término] */
+(() => {
+  const MEDICAO = '2026-12-11';
+  const OBRA = {
+    fund:  [[2251546.91, 100, '2025-07-04']],
+    estr:  [[6939676.77, 99.7163, '2027-04-06']],
+    alv:   [[1168627.62, 92.5517, '2027-05-13']],
+    acab:  [[4249683.77, 3.0377, '2027-08-23'], [752576.45, 63.9094, '2027-05-17'], [1013954.74, 88.6422, '2027-05-28'],
+            [842165.79, 74.2525, '2027-04-14'], [1547307.65, 41.1343, '2027-08-03'], [413126.09, 10.0869, '2027-06-11'],
+            [1094232.75, 23.4366, '2027-08-20']],
+    inst:  [[1610280.76, 70.3054, '2027-07-28'], [209674.14, 58.9152, '2027-08-31'], [65333.94, 51.3278, '2027-06-29'],
+            [1855282.56, 35.2863, '2027-08-17'], [346081.10, 73.3123, '2027-06-22']],
+    total: [[32845687.26, 63.5433, '2027-12-17']]
+  };
+  const t0 = Date.parse(MEDICAO), now = Date.now();
+  const pct = ([, m, fim]) => {
+    const t1 = Date.parse(fim);
+    if (t1 <= t0) return m;
+    return m + (100 - m) * Math.min(1, Math.max(0, (now - t0) / (t1 - t0)));
+  };
+  document.querySelectorAll('[data-obra]').forEach(el => {
+    const itens = OBRA[el.dataset.obra]; if (!itens) return;
+    const peso = itens.reduce((s, i) => s + i[0], 0);
+    const v = Math.floor(itens.reduce((s, i) => s + i[0] * pct(i), 0) / peso);
+    el.querySelector('.o-pct').textContent = v + '%';
+    el.querySelector('.o-bar i').style.setProperty('--v', v / 100);
+  });
+})();
