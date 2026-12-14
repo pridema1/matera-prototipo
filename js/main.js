@@ -63,7 +63,7 @@
 
   if (!window.gsap || reduce) {
     document.querySelector('.hero').style.height = 'auto';
-    const a = document.getElementById('arch'); Object.assign(a.style, { width: '100vw', height: '100svh', borderRadius: 0 });
+    const a = document.getElementById('arch'); a.style.clipPath = 'none'; Object.assign(a.querySelector('img').style, { left: '0', width: '100%' });
     document.getElementById('archShade').style.opacity = 1;
     document.getElementById('heroClaim').style.opacity = 1;
     return;
@@ -100,18 +100,18 @@
   const arch = document.getElementById('arch');
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from('#heroBg', { scale: 1.3, duration: 2.4 })
-    .from(arch, { clipPath: 'inset(100% 0 0 0)', duration: 1.8, ease: 'expo.inOut' }, .1)
+    .from(arch, { opacity: 0, duration: 1.6, ease: 'power2.out' }, .1)
     .from('#wordmark h1 span', { yPercent: 60, opacity: 0, duration: 1.6, stagger: .08 }, .6)
     .from('#wordmark p', { opacity: 0, letterSpacing: '2em', duration: 1.6 }, 1)
     .from('#cue', { opacity: 0, duration: 1 }, 1.4);
 
-  /* HERO scroll: arch opens like a rock doorway */
+  /* HERO scroll: a foto da torre abre até ocupar a tela, com zoom */
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1 } })
     .to('#cue', { opacity: 0, duration: .08 }, 0)
     .to('#wordmark h1 span', { yPercent: (i) => (i % 2 ? -1 : 1) * 40, opacity: 0, stagger: .02, duration: .3 }, 0)
     .to('#wordmark p', { opacity: 0, duration: .15 }, 0)
-    .to(arch, { width: '100vw', height: '100vh', borderRadius: '0px 0px 0px 0px', boxShadow: 'none', ease: 'power2.inOut', duration: .65 }, .05)
-    .to(arch.querySelector('img'), { scale: 1, ease: 'power2.inOut', duration: .8 }, .05)
+    .to(arch, { clipPath: 'polygon(0% 0%,100% 0%,100% 100%,0% 100%,0% 58%,0% 58%,0% 34%,0% 34%)', ease: 'power2.inOut', duration: .65 }, .05)
+    .to(arch.querySelector('img'), { scale: 1, left: '0%', width: '100%', ease: 'power2.inOut', duration: .8 }, .05)
     .to('#heroBg', { scale: 1.2, duration: .7 }, 0)
     .to('#archShade', { opacity: 1, duration: .3 }, .45)
     .fromTo('#heroClaim', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .25 }, .65)
