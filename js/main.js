@@ -214,3 +214,11 @@
     el.querySelector('.o-bar i').style.setProperty('--v', v / 100);
   });
 })();
+
+/* Botão do mapa: Google Maps ou mapa ilustrado do book */
+document.querySelectorAll('.map-switch button').forEach(b => b.addEventListener('click', () => {
+  const map = b.closest('.map'), art = b.dataset.map === 'art';
+  map.classList.toggle('is-art', art);
+  map.querySelectorAll('.map-switch button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}));
