@@ -391,7 +391,6 @@ footer a:hover{color:#fff}
 .map-switch button{border:0;background:none;padding:10px 16px;font-family:inherit;font-size:11px;font-weight:500;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer}
 .map-switch button.on{background:var(--clay);color:#fff}
 .map.is-art,.map.is-art .map-art{background:none}
-/* Mapa ilustrado é o padrão; o Google Maps aparece com o mesmo contorno do desenho */
+/* Mapa ilustrado é o padrão; o Google Maps fica no retângulo */
 .map,.map.is-art{aspect-ratio:1870/1270;background:none}
-.map iframe,.map .map-fallback{clip-path:polygon(0% 5%,22% 5%,28% 10%,55% 24%,100% 49%,100% 58%,88% 62%,75% 70%,65% 78%,55% 82%,42% 84%,33% 85%,20% 96%,14% 92%,6% 72%,1% 50%,0% 30%)}
 .map .map-fallback{background:var(--sand)}
