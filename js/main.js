@@ -117,9 +117,9 @@
 
   /* HERO scroll: a foto da torre abre até ocupar a tela, com zoom */
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true, onRefresh: s => { if (s.progress === 0) arch.style.clipPath = heroClip(); } } })
-    .to('#cue', { opacity: 0, duration: .08 }, 0)
-    .to('#wordmark h1 span', { yPercent: (i) => (i % 2 ? -1 : 1) * 40, opacity: 0, stagger: .02, duration: .3 }, 0)
-    .to('#wordmark p', { opacity: 0, duration: .15 }, 0)
+    .fromTo('#cue', { opacity: 1 }, { opacity: 0, duration: .08, immediateRender: false }, 0)
+    /* o logo inteiro some ao rolar; as letras ficam só com a animação de entrada, sem disputa entre as duas */
+    .fromTo('#wordmark', { opacity: 1, scale: 1 }, { opacity: 0, scale: .96, duration: .3, immediateRender: false }, 0)
     .fromTo(arch, { clipPath: heroClip }, { clipPath: heroOpen, ease: 'power2.inOut', duration: .65, immediateRender: false }, .05)
     .to(arch.querySelector('img'), { scale: 1, left: '0%', width: '100%', ease: 'power2.inOut', duration: .8 }, .05)
     .to('#heroBg', { scale: 1.2, duration: .7 }, 0)
