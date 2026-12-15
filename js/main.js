@@ -98,6 +98,16 @@
 
   /* HERO intro */
   const arch = document.getElementById('arch');
+  /* Recorte da foto na proporção da capa do book, medido a partir do logo:
+     a foto começa em 73% da largura do logo, o recorte vai até 105% dela,
+     de 45% da largura acima do centro do logo até 34% abaixo. */
+  const logoBox = () => {
+    const r = document.querySelector('#wordmark h1').getBoundingClientRect(), W = r.width * .96, cy = (r.top + r.bottom) / 2;
+    return { edge: r.left + W * .73, right: r.left + W * 1.05, top: cy - W * .45, bot: cy + W * .34, w: innerWidth, h: innerHeight };
+  };
+  const heroClip = () => { const b = logoBox(); return `polygon(${b.edge}px 0px,${b.w}px 0px,${b.w}px ${b.h}px,${b.edge}px ${b.h}px,${b.edge}px ${b.bot}px,${b.right}px ${b.bot}px,${b.right}px ${b.top}px,${b.edge}px ${b.top}px)`; };
+  const heroOpen = () => { const b = logoBox(); return `polygon(0px 0px,${b.w}px 0px,${b.w}px ${b.h}px,0px ${b.h}px,0px ${b.bot}px,0px ${b.bot}px,0px ${b.top}px,0px ${b.top}px)`; };
+  arch.style.clipPath = heroClip();
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from('#heroBg', { scale: 1.3, duration: 2.4 })
     .from(arch, { opacity: 0, duration: 1.6, ease: 'power2.out' }, .1)
@@ -106,11 +116,11 @@
     .from('#cue', { opacity: 0, duration: 1 }, 1.4);
 
   /* HERO scroll: a foto da torre abre até ocupar a tela, com zoom */
-  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1 } })
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true, onRefresh: s => { if (s.progress === 0) arch.style.clipPath = heroClip(); } } })
     .to('#cue', { opacity: 0, duration: .08 }, 0)
     .to('#wordmark h1 span', { yPercent: (i) => (i % 2 ? -1 : 1) * 40, opacity: 0, stagger: .02, duration: .3 }, 0)
     .to('#wordmark p', { opacity: 0, duration: .15 }, 0)
-    .to(arch, { clipPath: 'polygon(0% 0%,100% 0%,100% 100%,0% 100%,0% 62%,0% 62%,0% 32%,0% 32%)', ease: 'power2.inOut', duration: .65 }, .05)
+    .fromTo(arch, { clipPath: heroClip }, { clipPath: heroOpen, ease: 'power2.inOut', duration: .65, immediateRender: false }, .05)
     .to(arch.querySelector('img'), { scale: 1, left: '0%', width: '100%', ease: 'power2.inOut', duration: .8 }, .05)
     .to('#heroBg', { scale: 1.2, duration: .7 }, 0)
     .to('#archShade', { opacity: 1, duration: .3 }, .45)
