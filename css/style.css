@@ -394,3 +394,5 @@ footer a:hover{color:#fff}
 /* Mapa ilustrado é o padrão; o Google Maps fica no retângulo */
 .map,.map.is-art{aspect-ratio:1870/1270;background:none}
 .map .map-fallback{background:var(--sand)}
+/* Localização: mapa maior no desktop */
+@media (min-width:1051px){.ruas-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:60px}}
